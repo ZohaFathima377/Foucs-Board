@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Focus Board — a small task manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="board">
+
+    <!-- Header -->
+    <header class="board__header">
+      <div class="brand">
+        <span class="brand__pin" aria-hidden="true"></span>
+        <div>
+          <h1 class="brand__title">Focus Board</h1>
+          <p class="brand__subtitle">Today's tasks, one card at a time</p>
+        </div>
+      </div>
+      <div class="counter" id="counter" aria-live="polite">0 pending · 0 completed</div>
+    </header>
+
+    <!-- Add task card -->
+    <section class="add-card" aria-label="Add a new task">
+      <form id="task-form" class="add-card__form" novalidate>
+        <div class="add-card__row">
+          <input
+            type="text"
+            id="task-input"
+            class="add-card__input"
+            placeholder="What do you need to get done?"
+            maxlength="120"
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn--primary">Add task</button>
+        </div>
+
+        <p id="input-error" class="add-card__error" role="alert" hidden>
+          Type something before adding a task.
+        </p>
+
+        <button type="button" id="toggle-details" class="link-btn" aria-expanded="false" aria-controls="details-row">
+          + Add due date, priority or category
+        </button>
+
+        <div id="details-row" class="add-card__details" hidden>
+          <label class="field">
+            <span class="field__label">Due date</span>
+            <input type="date" id="task-date" class="field__input" />
+          </label>
+
+          <label class="field">
+            <span class="field__label">Priority</span>
+            <select id="task-priority" class="field__input">
+              <option value="none" selected>None</option>
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Category</span>
+            <select id="task-category" class="field__input">
+              <option value="none" selected>None</option>
+              <option value="study">Study</option>
+              <option value="personal">Personal</option>
+              <option value="work">Work</option>
+            </select>
+          </label>
+        </div>
+      </form>
+    </section>
+
+    <!-- Toolbar: filters + search -->
+    <section class="toolbar" aria-label="Filter and search tasks">
+      <div class="tabs" role="tablist" aria-label="Filter tasks">
+        <button class="tab is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="pending">Pending</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="completed">Completed</button>
+      </div>
+
+      <div class="toolbar__right">
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Search tasks…"
+          aria-label="Search tasks"
+        />
+        <button type="button" id="clear-completed" class="btn btn--ghost">Clear completed</button>
+      </div>
+    </section>
+
+    <!-- Task list -->
+    <main>
+      <ul id="task-list" class="task-list" aria-label="Task list"></ul>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <div class="empty-state__mark" aria-hidden="true">✓</div>
+        <p id="empty-state__text" class="empty-state__text">Your board is clear — add your first task above.</p>
+      </div>
+    </main>
+
+    <footer class="board__footer">
+      <p>Built for Focus Board · tasks are saved in this browser only.</p>
+    </footer>
+  </div>
+
+  <!-- Task card template -->
+  <template id="task-template">
+    <li class="task" data-id="">
+      <button class="task__check" type="button" aria-label="Mark task as completed">
+        <svg viewBox="0 0 20 20" class="task__check-icon" aria-hidden="true">
+          <path d="M4 10.5L8 14.5L16 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <div class="task__body">
+        <p class="task__title"></p>
+        <div class="task__meta"></div>
+      </div>
+
+      <div class="task__actions">
+        <button class="icon-btn task__edit" type="button" aria-label="Edit task">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M14.06 4.94l1 1-9.19 9.19-1.34.34.34-1.34 9.19-9.19zm2.83-1.42a1.5 1.5 0 0 1 0 2.12l-1.1 1.1-2.12-2.12 1.1-1.1a1.5 1.5 0 0 1 2.12 0z" fill="currentColor"/></svg>
+        </button>
+        <button class="icon-btn task__delete" type="button" aria-label="Delete task">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 7h8l-.6 8.4a1 1 0 0 1-1 .93H7.6a1 1 0 0 1-1-.93L6 7zm2.5-3h3l.5 1.2H16v1.3H4V5.2h4l.5-1.2z" fill="currentColor"/></svg>
+        </button>
+      </div>
+
+      <div class="task__stamp" aria-hidden="true">DONE</div>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
